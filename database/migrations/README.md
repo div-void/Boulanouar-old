@@ -1,0 +1,3 @@
+# Migrations
+
+Alembic migrations live in `backend/alembic/versions`.

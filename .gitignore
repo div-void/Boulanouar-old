@@ -1,0 +1,49 @@
+# ------------------------------------------------------------------
+# Project-level .gitignore — protects secrets and local artifacts.
+# Ensures environment files, credentials and local state can never be
+# committed accidentally.
+# ------------------------------------------------------------------
+
+# Environment / secrets — never commit these.
+.env
+.env.*
+*.env
+!.env.example
+**/.env
+**/.env.*
+!_ENV_FILES_IGNORED_.md
+
+# Local state / runtime
+/state/
+*.pid
+*.log
+.npm-debug.log*
+*.dump
+.vercel/
+
+# Python
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+backend/uploads/
+
+# Node / frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep the example env templates tracked
+!backend/.env.example
+!frontend/.env.example

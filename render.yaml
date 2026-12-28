@@ -1,0 +1,81 @@
+# Render Blueprint for the HBI FastAPI backend.
+#
+# Connect this repository in Render and choose "Blueprint" to create the
+# service with the build/start commands and health check already configured.
+# Secrets and deployment-specific values are marked `sync: false`: Render
+# prompts for them during creation and stores them outside Git.
+#
+# Free plan note: Render's free web services have no persistent disk. Institution
+# images/news media live in the container and are lost on restart; private
+# educational documents are stored in a Supabase Storage bucket instead.
+# Attach a paid disk at backend/uploads for media (see docs/deployment.md).
+services:
+  - type: web
+    name: hbi-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REFRESH_SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "14"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: RATE_LIMIT_REQUESTS
+        value: "30"
+      - key: RATE_LIMIT_WINDOW
+        value: "300"
+      - key: EMAIL_DEV_INCLUDE_CODE
+        value: "false"
+      - key: MAX_UPLOAD_MB
+        value: "20"
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_FROM_NAME
+        value: ثانوية الحسين بولانوار التأهلية
+      # Deployment-specific values and secrets: Render prompts for these.
+      - key: DATABASE_URL
+        sync: false
+      - key: ALEMBIC_DATABASE_URL
+        sync: false
+      # Private educational documents. Create the bucket in Supabase Storage
+      # with "Public bucket" OFF. The service-role key is backend-only.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: educational-documents
+      - key: BACKEND_CORS_ORIGINS
+        sync: false
+      - key: BACKEND_TRUSTED_HOSTS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: BACKEND_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM_EMAIL
+        sync: false
